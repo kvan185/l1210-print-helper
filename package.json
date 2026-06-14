@@ -1,0 +1,54 @@
+{
+  "name": "l1210-print-helper-desktop",
+  "version": "1.0.0",
+  "description": "Desktop helper for manual duplex printing on Epson L1210",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "check": "node --check main.js && node --check preload.js && node --check print-logic.js",
+    "test": "node --test tests/*.test.js",
+    "build": "electron-builder --win portable",
+    "build:dir": "electron-builder --win dir",
+    "pack:win": "electron-packager . \"L1210 Print Utility\" --platform=win32 --arch=x64 --out=dist-packager --overwrite --prune=false --ignore=\"^/dist($|/)\" --ignore=\"^/dist-packager($|/)\" --ignore=\"^/tests($|/)\" --ignore=\"^/.electron-user-data($|/)\""
+  },
+  "dependencies": {
+    "pdf-lib": "^1.17.1",
+    "pdf-to-printer": "^5.6.0",
+    "pdfjs-dist": "^6.0.227"
+  },
+  "devDependencies": {
+    "electron": "^37.1.0",
+    "electron-builder": "^24.13.3",
+    "electron-packager": "^17.1.2"
+  },
+  "build": {
+    "appId": "com.local.l1210printhelper",
+    "productName": "L1210 Print Helper",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "app.js",
+      "app-text.js",
+      "index.html",
+      "main.js",
+      "office-to-pdf.ps1",
+      "preload.js",
+      "print-logic.js",
+      "style.css",
+      "ui-controller.js",
+      "package.json",
+      "node_modules/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    }
+  }
+}

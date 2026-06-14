@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>L1210 Print Helper</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="layout">
+    <section class="panel controls">
+      <div class="panelHead">
+        <div>
+          <p class="panelEyebrow">B&#7843;ng &#273;i&#7873;u khi&#7875;n</p>
+          <h2>Thao t&#225;c</h2>
+        </div>
+        <button id="themeToggleBtn" class="iconButton" type="button" aria-pressed="false" aria-label="B&#7853;t ch&#7871; &#273;&#7897; t&#7889;i">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3.75V2m0 20v-1.75M4.93 4.93l1.24 1.24m11.66 11.66 1.24 1.24M3.75 12H2m20 0h-1.75M4.93 19.07l1.24-1.24m11.66-11.66 1.24-1.24M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z" />
+          </svg>
+          <span id="themeToggleLabel">Giao di&#7879;n s&#225;ng</span>
+        </button>
+      </div>
+
+      <div class="stepCard" data-collapsible>
+        <button class="stepToggle" type="button" aria-expanded="true">
+          <span class="stepTitle">1. Ch&#7885;n m&#225;y in</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+        <div class="stepBody">
+          <label class="field">
+            <span>M&#225;y in Windows</span>
+            <select id="printerSelect"></select>
+          </label>
+          <div class="actions compact">
+            <button id="refreshPrintersBtn" class="secondary" type="button">T&#7843;i l&#7841;i danh s&#225;ch m&#225;y in</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stepCard" data-collapsible>
+        <button class="stepToggle" type="button" aria-expanded="true">
+          <span class="stepTitle">2. Ch&#7885;n trang c&#7847;n in</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+        <div class="stepBody">
+          <label class="field">
+            <span>Preset nhanh</span>
+            <div class="actions compact presetActions">
+              <select id="presetSelect">
+                <option value="a4-duplex-color" selected>In A4 2 mặt màu</option>
+                <option value="a4-single-color">In A4 1 mặt màu</option>
+                <option value="a4-duplex-mono">In A4 2 mặt trắng đen</option>
+                <option value="a4-single-mono">In A4 1 mặt trắng đen</option>
+              </select>
+              <button id="applyPresetBtn" class="secondary" type="button">&#193;p d&#7909;ng preset</button>
+            </div>
+          </label>
+          <label class="field">
+            <span>Kho&#7843;ng trang</span>
+            <input id="pageRange" type="text" placeholder="V&#237; d&#7909;: 1-10, 12-18, 20" />
+          </label>
+          <div class="hint">
+            C&#243; th&#7875; nh&#7853;p 1 trang, 1 kho&#7843;ng, ho&#7863;c nhi&#7873;u m&#7909;c ng&#259;n c&#225;ch b&#7903;i d&#7845;u ph&#7849;y.
+          </div>
+        </div>
+      </div>
+
+      <div class="stepCard" data-collapsible>
+        <button class="stepToggle" type="button" aria-expanded="true">
+          <span class="stepTitle">3. C&#224;i &#273;&#7863;t t&#7901; in</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+        <div class="stepBody">
+          <div class="gridTwo">
+            <label class="field">
+              <span>Kh&#7893; gi&#7845;y</span>
+              <select id="paperSizeSelect"></select>
+            </label>
+            <label class="field">
+              <span>S&#7889; b&#7843;n in</span>
+              <input id="copiesInput" type="number" min="1" max="99" step="1" value="1" />
+            </label>
+          </div>
+
+        <label class="field">
+          <span>S&#7889; trang PDF tr&#234;n m&#7895;i t&#7901;</span>
+          <select id="pagesPerSheetSelect">
+            <option value="1">1 trang / t&#7901;</option>
+            <option value="2">2 trang / t&#7901;</option>
+            <option value="4">4 trang / t&#7901;</option>
+            <option value="8">8 trang / t&#7901;</option>
+            <option value="16">16 trang / t&#7901;</option>
+          </select>
+        </label>
+
+        <div class="gridTwo">
+          <label class="field">
+            <span>Scale</span>
+            <select id="scaleSelect">
+              <option value="fit">Fit</option>
+              <option value="shrink">Shrink</option>
+              <option value="noscale">No Scale</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Subset khi in</span>
+            <select id="subsetSelect">
+              <option value="all">T&#7845;t c&#7843;</option>
+              <option value="odd">Ch&#7881; trang l&#7867;</option>
+              <option value="even">Ch&#7881; trang ch&#7861;n</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="gridTwo">
+          <label class="field">
+            <span>C&#7841;nh l&#7853;t 2 m&#7863;t</span>
+            <select id="duplexEdgeSelect">
+              <option value="long">C&#7841;nh d&#224;i</option>
+              <option value="short" selected>C&#7841;nh ng&#7855;n</option>
+            </select>
+          </label>
+        </div>
+
+          <div class="field">
+            <span>H&#432;&#7899;ng gi&#7845;y</span>
+            <div class="orientationGrid">
+              <label class="orientationCard">
+                <input type="radio" name="paperOrientation" value="portrait" checked />
+                <span class="paperIcon portrait" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M8 3.75h6.5a1.75 1.75 0 0 1 1.75 1.75v13a1.75 1.75 0 0 1-1.75 1.75H8A1.75 1.75 0 0 1 6.25 18.5v-13A1.75 1.75 0 0 1 8 3.75Z" />
+                    <path d="M8.75 7.5h5.5M8.75 10.5h5.5M8.75 13.5h3.5" />
+                  </svg>
+                </span>
+                <strong>D&#7841;ng &#273;&#7913;ng</strong>
+                <small>Ph&#249; h&#7907;p t&#224;i li&#7879;u th&#244;ng th&#432;&#7901;ng</small>
+              </label>
+              <label class="orientationCard">
+                <input type="radio" name="paperOrientation" value="landscape" />
+                <span class="paperIcon landscape" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M5.5 6.25h13a1.75 1.75 0 0 1 1.75 1.75v8a1.75 1.75 0 0 1-1.75 1.75h-13A1.75 1.75 0 0 1 3.75 16V8A1.75 1.75 0 0 1 5.5 6.25Z" />
+                    <path d="M8 9.25h8M8 12h8M8 14.75h5" />
+                  </svg>
+                </span>
+                <strong>D&#7841;ng ngang</strong>
+                <small>Ph&#249; h&#7907;p b&#7843;ng bi&#7875;u v&#224; n-up</small>
+              </label>
+            </div>
+          </div>
+
+          <div class="field">
+            <span>M&#224;u s&#7855;c</span>
+            <div class="stack compactStack">
+              <label class="choice">
+                <input type="radio" name="colorMode" value="color" checked />
+                <span>In m&#224;u</span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="colorMode" value="mono" />
+                <span>Tr&#7855;ng &#273;en</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stepCard" data-collapsible>
+        <button class="stepToggle" type="button" aria-expanded="true">
+          <span class="stepTitle">5. Ch&#7871; &#273;&#7897; in</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+        <div class="stepBody">
+          <div class="stack">
+            <label class="choice">
+              <input type="radio" name="printMode" value="single" checked />
+              <span>In 1 m&#7863;t</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="printMode" value="duplex" />
+              <span>In 2 m&#7863;t th&#7911; c&#244;ng</span>
+            </label>
+          </div>
+
+          <div id="duplexOptions" class="duplexOptions">
+            <label class="field">
+              <span>Th&#7913; t&#7921; l&#432;&#7907;t &#273;&#7847;u</span>
+              <select id="firstPassMode">
+                <option value="even" selected>In trang ch&#7861;n tr&#432;&#7899;c</option>
+                <option value="odd">In trang l&#7867; tr&#432;&#7899;c</option>
+              </select>
+            </label>
+            <div class="hint">
+              L&#432;&#7907;t in th&#7913; hai s&#7869; &#273;&#432;&#7907;c gi&#7919; theo &#273;&#250;ng th&#7913; t&#7921; trang t&#259;ng d&#7847;n &#273;&#7875; tr&#225;nh b&#7883; &#273;&#7843;o trang khi b&#7841;n b&#7845;m ti&#7871;p t&#7909;c.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions actionBar">
+        <button id="prepareBtn" type="button">X&#7917; l&#253; file cho l&#432;&#7907;t in</button>
+        <button id="continueBtn" class="secondary hidden" type="button">&#272;&#227; &#273;&#7893;i &#273;&#7847;u gi&#7845;y, m&#7903; l&#432;&#7907;t ti&#7871;p theo</button>
+      </div>
+
+      <div id="planBox" class="planBox hidden"></div>
+
+      <div class="guideBox">
+        <div class="guideHead">
+          <p class="panelEyebrow">H&#432;&#7899;ng d&#7851;n</p>
+          <h2>&#272;&#7843;o Gi&#7845;y</h2>
+        </div>
+        <div id="guideContent" class="guideContent"></div>
+      </div>
+
+    </section>
+
+    <div class="splitter" id="splitterLeft" role="separator" aria-orientation="vertical" aria-label="Thay doi do rong Bang dieu khien"></div>
+
+    <section class="panel previewPanel previewPanelMinimal">
+      <div class="previewActionOnly">
+        <div class="previewInfoShell">
+          <div class="previewToolbar">
+            <label id="dropzone" class="toolbarFileButton" for="fileInput">
+              <input id="fileInput" type="file" accept=".pdf,.doc,.docx,.docm,.dot,.dotx,.rtf,.txt,.odt,.ppt,.pptx,.pptm,.pps,.ppsx,.odp,.xls,.xlsx,.xlsm,.csv,.ods,application/pdf" />
+              <span>Ch&#7885;n file</span>
+            </label>
+            <div id="fileInfo" class="toolbarFileInfo">Ch&#432;a ch&#7885;n file.</div>
+            <button id="printBtn" class="primary" type="button">G&#7917;i l&#7879;nh in l&#432;&#7907;t hi&#7879;n t&#7841;i</button>
+          </div>
+          <div class="viewerWorkspace viewerWorkspaceVisible">
+            <div id="thumbnailList" class="thumbnailList"></div>
+            <div class="pagePanel">
+              <div class="zoomToolbar" aria-label="Dieu khien thu phong preview">
+                <button id="zoomOutBtn" class="zoomButton" type="button" title="Thu nho">-</button>
+                <button id="zoomFitBtn" class="zoomButton" type="button" title="Vua khung">Fit</button>
+                <button id="zoomInBtn" class="zoomButton" type="button" title="Phong to">+</button>
+              </div>
+              <div id="pageStage" class="pageStage">
+                <div class="emptyViewer">Chon file PDF de xem noi dung chi tiet.</div>
+              </div>
+              <div id="viewerBusyOverlay" class="viewerBusyOverlay hidden" aria-live="polite">
+                <div class="busyCard">
+                  <div class="busySpinner" aria-hidden="true"></div>
+                  <strong id="busyTitle">&#272;ang x&#7917; l&#253;</strong>
+                  <p id="busyMessage">&#7912;ng d&#7909;ng &#273;ang chu&#7849;n b&#7883; d&#7919; li&#7879;u, vui l&#242;ng ch&#7901; m&#7897;t ch&#250;t.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="status" class="status">S&#7861;n s&#224;ng.</div>
+        </div>
+      </div>
+
+      <div class="previewHidden" aria-hidden="true">
+        <a id="downloadLink" class="download hidden" download>T&#7843;i file &#273;ang xem</a>
+        <div class="viewerFile">
+          <strong id="viewerFileName">Ch&#432;a ch&#7885;n file.</strong>
+          <span id="viewerPageMeta">Chưa có dữ liệu trang.</span>
+        </div>
+        <div class="viewerWorkspace">
+          <div class="thumbnailList">
+            <div class="emptyViewer">Chon file PDF de xem danh sach trang.</div>
+          </div>
+          <div class="pagePanel">
+            <div class="pageToolbar">
+              <div class="pageSummary">
+                <strong id="detailFileName">Ch&#432;a ch&#7885;n file.</strong>
+                <span id="detailPageMeta">Trang 0 / 0</span>
+              </div>
+              <div class="pageMetaBlock">
+                <span id="detailPrinter">Ch&#432;a ch&#7885;n m&#225;y in</span>
+                <span id="detailPaper">A4</span>
+              </div>
+            </div>
+            <div class="pageStage">
+              <div class="emptyViewer">Chon file PDF de xem noi dung chi tiet.</div>
+            </div>
+            <div class="detailFooter">
+              <div class="detailCard compactCard">
+                <h3>Thông tin lượt in</h3>
+                <div id="detailPass" class="detailBody">Ch&#432;a c&#243; l&#432;&#7907;t in n&#224;o &#273;&#432;&#7907;c chu&#7849;n b&#7883;.</div>
+              </div>
+              <div class="detailCard compactCard">
+                <h3>Tuy chon hien tai</h3>
+                <dl class="detailList compactList">
+                  <div>
+                    <dt>Kho&#7843;ng trang</dt>
+                    <dd id="detailPageRange">Tất cả</dd>
+                  </div>
+                  <div>
+                    <dt>B&#7889; c&#7909;c</dt>
+                    <dd id="detailLayout">1 trang / t&#7901;</dd>
+                  </div>
+                  <div>
+                    <dt>M&#224;u / b&#7843;n</dt>
+                    <dd id="detailColor">In m&#224;u</dd>
+                  </div>
+                  <div>
+                    <dt>S&#7889; b&#7843;n</dt>
+                    <dd id="detailCopies">1</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="print-logic.js"></script>
+  <script src="./node_modules/pdf-lib/dist/pdf-lib.min.js"></script>
+  <div id="toastViewport" class="toastViewport" aria-live="polite" aria-atomic="true"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
